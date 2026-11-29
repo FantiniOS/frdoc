@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "FRdoc — Endocrinologia é o corpo inteiro, todos os dias";
@@ -7,7 +9,10 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBuffer = await readFile(join(process.cwd(), "public/logo-frdoc.png"));
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -35,38 +40,15 @@ export default function OpenGraphImage() {
         />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "46px",
-                height: "46px",
-                borderRadius: "12px",
-                backgroundColor: "#FFFFFF",
-                border: "1.5px solid #E2E8F0",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                <defs>
-                  <linearGradient id="ogPulse" x1="2" y1="14" x2="24" y2="14" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#059669" />
-                    <stop offset="100%" stopColor="#0EA5E9" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M2.5 14H8L10.5 7.5L13.5 19L16.5 11L18.5 14H23.5"
-                  stroke="url(#ogPulse)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <span style={{ fontSize: "30px", fontWeight: 800, color: "#0F172A", letterSpacing: "-0.04em" }}>
-              FRdoc
-            </span>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logoSrc}
+              alt="FRdoc"
+              width={200}
+              height={44}
+              style={{ objectFit: "contain" }}
+            />
           </div>
 
           <div
