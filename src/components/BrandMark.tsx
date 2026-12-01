@@ -7,16 +7,16 @@ interface BrandMarkProps {
 }
 
 export function BrandMark({ showStatus = false, size = "md" }: BrandMarkProps) {
-  const heightClass = size === "sm" ? "h-6 w-auto" : "h-7 w-auto sm:h-8";
+  const heightClass = size === "sm" ? "h-7 w-auto sm:h-8" : "h-9 w-auto sm:h-10";
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <Image
         src="/logo-frdoc.png"
         alt="FRdoc"
-        width={548}
-        height={120}
-        priority={size === "md"}
+        width={949}
+        height={184}
+        preload={size === "md"}
         className={`${heightClass} object-contain`}
       />
       {showStatus ? (

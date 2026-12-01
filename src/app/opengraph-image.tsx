@@ -45,8 +45,8 @@ export default async function OpenGraphImage() {
             <img
               src={logoSrc}
               alt="FRdoc"
-              width={200}
-              height={44}
+              width={268}
+              height={52}
               style={{ objectFit: "contain" }}
             />
           </div>
